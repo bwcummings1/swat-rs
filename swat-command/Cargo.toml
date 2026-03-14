@@ -17,5 +17,6 @@ swat-expr = { path = "../swat-expr" }
 swat-script = { path = "../swat-script" }
 swat-session = { path = "../swat-session" }
 swat-store = { path = "../swat-store" }
+swat-replay = { path = "../swat-replay" }
 
 [dev-dependencies]
