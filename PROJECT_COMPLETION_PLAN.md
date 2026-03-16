@@ -3,6 +3,16 @@
 This is the canonical implementation plan for completing the full `swat-rs`
 project beyond the already-finished `v1` milestone.
 
+Standalone note:
+
+- this repository is the extracted standalone form of the original
+  `pcgeos/swat-rs` workspace
+- when older handoff text refers to `/home/ubuntu/pcgeos/swat-rs`, interpret it
+  as this repo root
+- legacy PC/GEOS reference paths under `/home/ubuntu/pcgeos/...` still point to
+  the separate reference checkout of the `pcgeos` repository; in this
+  environment that checkout lives at `/home/ubuntu/pcgeos`
+
 If the task is "complete the entire project" rather than "maintain or extend
 `v1`", this file wins over `IMPLEMENTATION_PLAN.md`.
 
@@ -109,17 +119,17 @@ Execution rules:
 
 Read these before major implementation:
 
-1. `/home/ubuntu/pcgeos/swat-rs/AGENTS.md`
-2. `/home/ubuntu/pcgeos/swat-rs/README.md`
-3. `/home/ubuntu/pcgeos/swat-rs/IMPLEMENTATION_PLAN.md`
-4. `/home/ubuntu/pcgeos/swat-rs/PROJECT_COMPLETION_PLAN.md`
-5. `/home/ubuntu/pcgeos/swat-rs/docs/architecture/phase-0-spec.md`
-6. `/home/ubuntu/pcgeos/swat-rs/docs/architecture/reference-map.md`
-7. `/home/ubuntu/pcgeos/swat-rs/docs/architecture/legacy-subsystem-inventory.md`
-8. `/home/ubuntu/pcgeos/swat-rs/docs/architecture/execution-strategy.md`
-9. `/home/ubuntu/pcgeos/swat-rs/docs/architecture/crate-map.md`
-10. `/home/ubuntu/pcgeos/swat-rs/docs/architecture/agent-event-protocol.md`
-11. all ADRs in `/home/ubuntu/pcgeos/swat-rs/docs/adrs/` in sorted order
+1. `AGENTS.md`
+2. `README.md`
+3. `IMPLEMENTATION_PLAN.md`
+4. `PROJECT_COMPLETION_PLAN.md`
+5. `docs/architecture/phase-0-spec.md`
+6. `docs/architecture/reference-map.md`
+7. `docs/architecture/legacy-subsystem-inventory.md`
+8. `docs/architecture/execution-strategy.md`
+9. `docs/architecture/crate-map.md`
+10. `docs/architecture/agent-event-protocol.md`
+11. all ADRs in `docs/adrs/` in sorted order
 
 Legacy technical anchors that matter for full completion:
 

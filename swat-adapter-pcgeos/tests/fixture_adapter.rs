@@ -1,6 +1,6 @@
 use std::path::PathBuf;
 
-use swat_adapter_pcgeos::PcGeosAdapter;
+use swat_adapter_pcgeos::{PcGeosAdapter, pcgeos_reference_root};
 use swat_core::{BoundaryId, ControlAction, EventKind, EventPayload};
 use swat_replay::ReplayPlan;
 use swat_session::SessionManager;
@@ -12,6 +12,14 @@ fn fixture_path() -> PathBuf {
         .join("tests")
         .join("fixtures")
         .join("geopoint-session.json")
+}
+
+fn geopoint_show_path() -> PathBuf {
+    pcgeos_reference_root()
+        .expect("expected a pcgeos checkout for repository-backed fixture tests")
+        .join("Appl/GeoPoint/show.goc")
+        .canonicalize()
+        .unwrap()
 }
 
 #[test]
@@ -100,14 +108,7 @@ fn fixture_adapter_attaches_with_inventory_and_initial_stop() {
     assert_eq!(
         stop_artifacts[0].query_json_path("$.file").unwrap(),
         Some(swat_value::QueriedValue::String(
-            PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-                .join("..")
-                .join("..")
-                .join("Appl/GeoPoint/show.goc")
-                .canonicalize()
-                .unwrap()
-                .display()
-                .to_string()
+            geopoint_show_path().display().to_string()
         ))
     );
 }

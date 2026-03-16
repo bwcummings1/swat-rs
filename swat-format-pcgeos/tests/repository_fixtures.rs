@@ -1,3 +1,4 @@
+use std::env;
 use std::path::PathBuf;
 
 use swat_format_pcgeos::{
@@ -6,9 +7,25 @@ use swat_format_pcgeos::{
 };
 
 fn repo_root() -> PathBuf {
-    PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+    let repo_root = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
         .join("..")
         .join("..")
+        .canonicalize()
+        .unwrap_or_else(|_| PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("..").join(".."));
+    if repo_root.join("Appl").exists() && repo_root.join("Tools/swat").exists() {
+        return repo_root;
+    }
+
+    let sibling = repo_root
+        .parent()
+        .map(|parent| parent.join("pcgeos"))
+        .unwrap_or_else(|| PathBuf::from("pcgeos"));
+    env::var_os("PCGEOS_ROOT")
+        .map(PathBuf::from)
+        .into_iter()
+        .chain([sibling, PathBuf::from("/home/ubuntu/pcgeos")])
+        .find(|candidate| candidate.join("Appl").exists() && candidate.join("Tools/swat").exists())
+        .expect("expected a pcgeos checkout for repository-backed fixture tests")
 }
 
 fn exercise_vm_path() -> PathBuf {

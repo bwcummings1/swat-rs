@@ -1,7 +1,8 @@
 use std::io::Write;
-use std::path::PathBuf;
 use std::process::{Command, Stdio};
 use std::time::{SystemTime, UNIX_EPOCH};
+
+use swat_adapter_pcgeos::pcgeos_reference_root;
 
 fn run_cli(args: &[&str], script: &str) -> String {
     let mut child = Command::new(env!("CARGO_BIN_EXE_swat-command"))
@@ -153,9 +154,8 @@ fn mock_cli_exposes_dashboard_and_history_views() {
 
 #[test]
 fn pcgeos_cli_exposes_stack_entity_memory_and_source_flows() {
-    let show_path = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-        .join("..")
-        .join("..")
+    let show_path = pcgeos_reference_root()
+        .expect("expected a pcgeos checkout for repository-backed fixture tests")
         .join("Appl/GeoPoint/show.goc")
         .canonicalize()
         .unwrap();

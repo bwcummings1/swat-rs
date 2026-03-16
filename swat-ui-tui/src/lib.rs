@@ -2962,9 +2962,9 @@ fn buffer_to_string(buffer: &Buffer) -> String {
 mod tests {
     use super::*;
     use std::fs;
-    use std::path::PathBuf;
     use std::thread;
     use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
+    use swat_adapter_pcgeos::pcgeos_reference_root;
 
     #[test]
     fn tui_command_entry_uses_shared_help_and_stack_commands() {
@@ -3189,9 +3189,8 @@ time.sleep(0.1)
 
     #[test]
     fn tui_command_entry_can_inspect_pcgeos_fixture_state() {
-        let show_path = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-            .join("..")
-            .join("..")
+        let show_path = pcgeos_reference_root()
+            .expect("expected a pcgeos checkout for repository-backed fixture tests")
             .join("Appl/GeoPoint/show.goc")
             .canonicalize()
             .unwrap();
@@ -3227,7 +3226,7 @@ time.sleep(0.1)
                 .any(|line| line.contains("captured slide view state"))
         );
 
-        app.execute_command("source file /home/ubuntu/pcgeos/Appl/GeoPoint/show.goc")
+        app.execute_command(&format!("source file {}", show_path.display()))
             .unwrap();
         let lines = app.source_lines(None).unwrap();
         assert!(!lines.is_empty());

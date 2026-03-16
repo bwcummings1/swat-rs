@@ -1,8 +1,9 @@
 #![forbid(unsafe_code)]
 
 use std::collections::{BTreeMap, BTreeSet};
+use std::env;
 use std::fs;
-use std::path::{Path, PathBuf};
+use std::path::{Component, Path, PathBuf};
 
 use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value as JsonValue};
@@ -865,11 +866,22 @@ fn preferred_manifest_resource(geode_key: &str, model: &PcGeosRepositoryModel) -
 }
 
 fn resolve_fixture_path(root: &Path, path: &Path) -> PathBuf {
-    let resolved = if path.is_absolute() {
-        path.to_path_buf()
-    } else {
-        root.join(path)
-    };
+    if path.is_absolute() {
+        return path.canonicalize().unwrap_or_else(|_| path.to_path_buf());
+    }
+
+    let resolved = root.join(path);
+    if resolved.exists() {
+        return resolved.canonicalize().unwrap_or(resolved);
+    }
+
+    if let Some(pcgeos_root) = pcgeos_reference_root() {
+        let rebased = rebase_under_pcgeos_root(path, &pcgeos_root);
+        if rebased.exists() {
+            return rebased.canonicalize().unwrap_or(rebased);
+        }
+    }
+
     resolved.canonicalize().unwrap_or(resolved)
 }
 
@@ -893,6 +905,45 @@ pub fn bundled_fixture_path() -> PathBuf {
                 .join("fixtures")
                 .join("geopoint-session.json")
         })
+}
+
+pub fn pcgeos_reference_root() -> Option<PathBuf> {
+    let env_candidates = ["PCGEOS_ROOT", "SWAT_RS_PCGEOS_ROOT"]
+        .into_iter()
+        .filter_map(|key| env::var_os(key).map(PathBuf::from));
+
+    let repo_root = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+        .join("..")
+        .canonicalize()
+        .unwrap_or_else(|_| PathBuf::from(env!("CARGO_MANIFEST_DIR")).join(".."));
+    let sibling_pcgeos = repo_root
+        .parent()
+        .map(|parent| parent.join("pcgeos"))
+        .unwrap_or_else(|| PathBuf::from("pcgeos"));
+
+    env_candidates
+        .chain([
+            repo_root.clone(),
+            sibling_pcgeos,
+            PathBuf::from("/home/ubuntu/pcgeos"),
+        ])
+        .find(|candidate| looks_like_pcgeos_root(candidate))
+}
+
+fn looks_like_pcgeos_root(path: &Path) -> bool {
+    path.join("Appl").exists() && path.join("Tools").join("swat").exists()
+}
+
+fn rebase_under_pcgeos_root(path: &Path, pcgeos_root: &Path) -> PathBuf {
+    let mut rebased = PathBuf::from(pcgeos_root);
+    for component in path.components() {
+        match component {
+            Component::Normal(segment) => rebased.push(segment),
+            Component::CurDir | Component::ParentDir => {}
+            Component::RootDir | Component::Prefix(_) => return path.to_path_buf(),
+        }
+    }
+    rebased
 }
 
 fn build_value_map(values: &BTreeMap<String, PcGeosFixtureValue>) -> Map<String, JsonValue> {

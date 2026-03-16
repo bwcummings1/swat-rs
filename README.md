@@ -3,9 +3,21 @@
 `swat-rs` is the new Rust workspace for a modern debugger inspired by
 PC/GEOS Swat.
 
+This repository is the standalone extraction of the `swat-rs/` workspace that
+also remains embedded in the larger `pcgeos` monorepo. It can now be developed
+independently.
+
 This workspace is intentionally separate from the legacy implementation under
 `Tools/swat`. The legacy tree remains the reference system; `swat-rs` is the
 new target-neutral architecture and implementation.
+
+Important:
+
+- the Rust workspace in this repo is standalone
+- the historical PC/GEOS source tree is not vendored here
+- some PC/GEOS fixture demos, tests, and reference docs still assume access to
+  a separate checkout of the `pcgeos` repository
+- in this environment, that legacy checkout lives at `/home/ubuntu/pcgeos`
 
 The repo also now carries the first non-Rust SDK for the agent protocol under
 `sdk/python/`, and now also a TypeScript SDK under `sdk/typescript/`.
@@ -45,11 +57,12 @@ The workspace now spans the required end-to-end debugger surface for `v1`:
 - a live command shell and a live terminal UI
 - shared scripting and cross-language agent-protocol SDK demos
 
-## Why a separate top-level workspace
+## Why a standalone repository
 
 - Preserve the historical codebase as a reference oracle.
 - Avoid coupling the Rust project to the legacy build system.
-- Keep the option to split `swat-rs` into a standalone repository later.
+- Allow `swat-rs` to evolve independently while retaining the original
+  monorepo copy as a reference and distribution point.
 
 ## Working rules
 

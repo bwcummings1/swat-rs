@@ -1,5 +1,10 @@
-You are continuing implementation of `swat-rs` inside
-`/home/ubuntu/pcgeos/swat-rs`.
+You are continuing implementation of `swat-rs` inside the current repository
+root.
+
+Historical prompt text may reference `/home/ubuntu/pcgeos/swat-rs`; in this
+standalone repository, interpret that as the repo root. Historical PC/GEOS
+reference paths still assume access to a separate `pcgeos` checkout; in this
+environment that checkout lives at `/home/ubuntu/pcgeos`.
 
 `swat-rs v1` is already complete. The full post-`v1` completion plan has also
 been satisfied on `swat-rs-full-completion-plan`.
@@ -15,17 +20,17 @@ live queue or a new request explicitly requires more work.
 
 Read these first, in order:
 
-1. `/home/ubuntu/pcgeos/swat-rs/AGENTS.md`
-2. `/home/ubuntu/pcgeos/swat-rs/README.md`
-3. `/home/ubuntu/pcgeos/swat-rs/IMPLEMENTATION_PLAN.md`
-4. `/home/ubuntu/pcgeos/swat-rs/PROJECT_COMPLETION_PLAN.md`
-5. `/home/ubuntu/pcgeos/swat-rs/docs/architecture/phase-0-spec.md`
-6. `/home/ubuntu/pcgeos/swat-rs/docs/architecture/reference-map.md`
-7. `/home/ubuntu/pcgeos/swat-rs/docs/architecture/legacy-subsystem-inventory.md`
-8. `/home/ubuntu/pcgeos/swat-rs/docs/architecture/execution-strategy.md`
-9. `/home/ubuntu/pcgeos/swat-rs/docs/architecture/crate-map.md`
-10. `/home/ubuntu/pcgeos/swat-rs/docs/architecture/agent-event-protocol.md`
-11. all ADRs in `/home/ubuntu/pcgeos/swat-rs/docs/adrs/` in sorted order
+1. `AGENTS.md`
+2. `README.md`
+3. `IMPLEMENTATION_PLAN.md`
+4. `PROJECT_COMPLETION_PLAN.md`
+5. `docs/architecture/phase-0-spec.md`
+6. `docs/architecture/reference-map.md`
+7. `docs/architecture/legacy-subsystem-inventory.md`
+8. `docs/architecture/execution-strategy.md`
+9. `docs/architecture/crate-map.md`
+10. `docs/architecture/agent-event-protocol.md`
+11. all ADRs in `docs/adrs/` in sorted order
 
 Then run the harness commands:
 

@@ -1,12 +1,11 @@
 use std::fs;
-use std::path::PathBuf;
 use std::thread;
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
 use swat_adapter_agent::{AgentRuntimeAdapter, AgentRuntimeSpec};
 use swat_adapter_local::{LocalProcessAdapter, LocalProcessSpec};
 use swat_adapter_mock::MockAdapter;
-use swat_adapter_pcgeos::PcGeosAdapter;
+use swat_adapter_pcgeos::{PcGeosAdapter, pcgeos_reference_root};
 use swat_api::{
     BreakpointActivity, BreakpointDisposition, BreakpointGroupKind, BreakpointLifetime,
     BreakpointState, LiveSessionApi, TraceInspector, WatchpointSpec,
@@ -18,9 +17,8 @@ use swat_session::SessionManager;
 use swat_store::InMemoryStore;
 
 fn geopoint_show_path() -> String {
-    PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-        .join("..")
-        .join("..")
+    pcgeos_reference_root()
+        .expect("expected a pcgeos checkout for repository-backed fixture tests")
         .join("Appl/GeoPoint/show.goc")
         .canonicalize()
         .unwrap()
